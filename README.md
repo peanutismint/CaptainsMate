@@ -101,6 +101,7 @@ After that first install you rarely need the drive again, because the editor sen
 - Counters remember their value on the pedal, but the pedal can't read the gear it controls. If you turn a knob on the device itself, the numbers can drift apart. A long press that resets the counter is a handy fix.
 - SysEx data is hex bytes, like `F0 7E 7F 06 01 F7`. The pedal adds the `F0` and `F7` for you if you leave them out.
 - Web Serial needs Chrome or Edge, and a secure page (a local file or https).
+- Offline and Android: open the editor once while online, then use Chrome's Install app (on Android, menu, then Install app or Add to Home screen). After that it opens without a connection, only Ask AI needs the internet. On Android, connect the pedal with a USB-C OTG cable. Chrome on Android gained Web Serial in version 148, and talking to the pedal from Android is still untested, so reports are welcome.
 - Something not working? The editor's settings have a **Log** tab that asks the pedal what it's doing.
 
 ## Contributing

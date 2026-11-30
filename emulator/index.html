@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CaptainsMate</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d0e11"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <style>
 :root{--bg:#0d0e11;--p:#16181d;--p2:#1e2128;--ln:#2a2e37;--tx:#e7e9ee;--mu:#8a909c;--ac:#4da3ff}
 @media(prefers-color-scheme:light){:root:not([data-theme]){--bg:#f3f4f7;--p:#ffffff;--p2:#eceef3;--ln:#d3d8e0;--tx:#1a1d23;--mu:#5d6470;--ac:#1f7ae0}}
@@ -533,7 +534,7 @@ const llmLog=t=>lg('LLM: '+t);
 const canSearch=c=>!!(c&&LLM_PROVIDERS[c.provider]?.search);
 /** Asks the provider. If it refuses web search (a free Gemini key, search switched off for the
  *  org), asks again without it, so the lookup is a bonus and never the reason a request fails. */
-async function askLlm(c,turns,signal){const p=LLM_PROVIDERS[c.provider],want=c.search!==false&&canSearch(c);
+async function askLlm(c,turns,signal){if(navigator.onLine===false)throw new Error('No internet connection. Ask AI needs one, the rest of the editor works offline.');const p=LLM_PROVIDERS[c.provider],want=c.search!==false&&canSearch(c);
  const size=turns.reduce((n,t)=>n+t.text.length,0),started=Date.now();
  const go=async s=>{llmLog(`asking ${p.name}, model "${c.model}", ${turns.length} message${turns.length>1?'s':''}, ${(size/1024).toFixed(1)} KB${s?', web search on':''}`);
   const r=await(p.send?p.send(c,turns,signal,s):llmOpenAi(c,turns,signal,s));if(!r.text.trim())throw new Error('The provider replied with nothing. It may have refused the request without saying why.');return r};
@@ -1106,6 +1107,8 @@ $('#bDevs').onclick=()=>devManager();
 // every render also saves the config into the library
 const _rL=render;render=function(){_rL();libTouch()};
 devInit();libInit();
+// offline support: stores the editor so it opens without a connection once visited or installed
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 render();
 </script></body></html>
